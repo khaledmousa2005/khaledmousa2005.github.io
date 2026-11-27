@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة المنتجات | الخالد تك</title>
+  <meta name="description" content="أداة داخلية لتعديل منتجات الخالد تك وتصدير ملف البيانات." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b1a3a" />
+  <link rel="icon" type="image/png" href="ek-logo.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light')d.classList.add('light-mode')}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body id="top">
+  <nav class="ek-navbar" role="navigation" aria-label="شريط التنقل">
+    <div class="ek-topbar">
+      <div class="ek-container ek-topbar-row">
+        <a href="index.html" class="ek-brand">
+          <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="44" height="44" />
+          <span class="ek-brand-text">
+            <span class="ek-name">EL KHALED TECH</span>
+            <span class="brand">الخالد تك</span>
+          </span>
+        </a>
+        <form class="nav-search" action="products.html" method="get" role="search">
+          <input type="search" name="q" placeholder="دور على لابتوب، ماركة، مواصفة..." aria-label="ابحث في المنتجات" autocomplete="off" />
+          <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="ek-actions">
+          <button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">☀</button>
+          <a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i><span>واتساب</span></a>
+          <a href="cart.html" class="ek-cart"><i class="fa-solid fa-cart-shopping"></i><span>السلة</span><span class="cart-badge" data-cart-count>0</span></a>
+          <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="ek-catbar">
+      <ul class="ek-menu ek-container" id="ekMenu">
+        <li><a href="index.html" class="ek-link">الرئيسية</a></li>
+        <li><a href="products.html" class="ek-link">كل المنتجات</a></li>
+        <li><a href="products.html?type=laptop" class="ek-link">لابتوبات</a></li>
+        <li><a href="products.html?type=tablet" class="ek-link">تابلت</a></li>
+        <li><a href="products.html?type=desktop" class="ek-link">كمبيوتر مكتبي</a></li>
+        <li><a href="products.html?type=accessory" class="ek-link">إكسسوارات</a></li>
+        <li><a href="services.html" class="ek-link">الخدمات</a></li>
+        <li><a href="abut.html" class="ek-link">من نحن</a></li>
+        <li><a href="faq.html" class="ek-link">الأسئلة</a></li>
+        <li><a href="contact.html" class="ek-link">تواصل</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="admin-wrap">
+    <h1 class="section-title">إدارة المنتجات</h1>
+
+    <div class="admin-notice">
+      <h2><i class="fa-solid fa-circle-info"></i> مهم: التعديل مش بيظهر على الموقع غير بعد الرفع</h2>
+      <p>الموقع ستاتيك على GitHub Pages، فمفيش زرار "احفظ" بيغير الموقع على طول. اللي بتعمله هنا بيتسجل كمسودة على جهازك بس. عشان التعديل يظهر للناس: اضغط <strong>«حمّل products-data.js»</strong> وارفع الملف على الريبو مكان الملف القديم. ولو عايز لوحة تحكم لايف بتعدل الموقع فورًا من غير رفع، دي محتاجة Backend (زي Firebase) — مرحلة تانية.</p>
+    </div>
+
+    <div class="admin-steps">
+      <div class="admin-step"><span class="num">1</span><div><h3>عدّل هنا</h3><p>أضف منتج، عدّل سعر أو مواصفة، أو احذف اللي اتباع.</p></div></div>
+      <div class="admin-step"><span class="num">2</span><div><h3>حمّل الملف</h3><p>اضغط «حمّل products-data.js» — هينزل ملف جاهز بنفس شكل ملف الموقع.</p></div></div>
+      <div class="admin-step"><span class="num">3</span><div><h3>ارفعه على GitHub</h3><p>من الريبو: Add file → Upload → ارفع الملف مكان القديم. خلاص، الموقع اتحدث.</p></div></div>
+    </div>
+
+    <div id="draftBanner" class="draft-banner">عندك مسودة محفوظة على الجهاز ده — شغالة لحد ما تصدّر أو ترجع للأصل.</div>
+
+    <div class="admin-toolbar">
+      <input type="search" id="admSearch" placeholder="ابحث بالاسم أو الماركة أو الكود..." aria-label="ابحث في المنتجات" />
+      <select id="admType" aria-label="فلتر النوع">
+        <option value="">كل الأنواع</option>
+        <option value="laptop">لابتوب</option>
+        <option value="tablet">تابلت</option>
+        <option value="desktop">كمبيوتر مكتبي</option>
+        <option value="accessory">إكسسوارات وقطع غيار</option>
+      </select>
+      <span class="admin-count" id="admCount"></span>
+      <button class="btn-sm primary" id="btnAdd"><i class="fa-solid fa-plus"></i> منتج جديد</button>
+      <button class="btn-sm" id="btnDownload"><i class="fa-solid fa-download"></i> حمّل products-data.js</button>
+      <button class="btn-sm" id="btnCopy"><i class="fa-solid fa-copy"></i> انسخ الكود</button>
+      <button class="btn-sm danger" id="btnReset"><i class="fa-solid fa-rotate-left"></i> رجوع للأصل</button>
+      <span class="export-msg" id="exportMsg"></span>
+    </div>
+
+    <section class="editor" id="editor" hidden>
+      <h2 id="editorTitle">إضافة منتج جديد</h2>
+      <div class="editor-grid" id="editorFields"></div>
+      <div class="editor-checks">
+        <label><input type="checkbox" id="chkAsk" /> اسأل عن السعر (من غير سعر ثابت)</label>
+        <label><input type="checkbox" id="chkMarket" /> سعر تقريبي من السوق</label>
+        <label><input type="checkbox" id="chkConfirm" /> محتاج تأكيد / متاح عند الطلب</label>
+      </div>
+      <div class="editor-checks">
+        <label>صورة من الجهاز (للمعاينة بس — ارفعها على الموقع بنفس الاسم): <input type="file" id="imgFile" accept="image/*" /></label>
+      </div>
+      <div class="editor-actions">
+        <button class="btn-sm primary" id="btnSave"><i class="fa-solid fa-check"></i> حفظ في المسودة</button>
+        <button class="btn-sm" id="btnCancel">إلغاء</button>
+      </div>
+      <div class="preview-box">
+        <h3>معاينة شكل الكارت في الموقع:</h3>
+        <div class="preview-card-host" id="previewHost"></div>
+      </div>
+    </section>
+
+    <section class="admin-list" id="adminList" aria-label="قايمة المنتجات"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ek-container footer-grid">
+      <div>
+        <h3>الخالد تك</h3>
+        <p>لابتوبات وكمبيوترات بحالة الزيرو داخل مصر، بفحص كامل وضمان استبدال.</p>
+      </div>
+      <div>
+        <h3>لينكات سريعة</h3>
+        <ul>
+          <li><a href="products.html">كل المنتجات</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+          <li><a href="abut.html">من نحن</a></li>
+          <li><a href="contact.html">تواصل معانا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>تواصل</h3>
+        <ul>
+          <li><a href="https://wa.me/201156062656" target="_blank" rel="noopener">واتساب: 01156062656</a></li>
+          <li><a href="addres.html">العنوان والفروع</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© الخالد تك — كل الحقوق محفوظة</div>
+  </footer>
+
+  <script src="products-data.js"></script>
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
