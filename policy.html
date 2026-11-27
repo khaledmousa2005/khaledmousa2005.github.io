@@ -49,7 +49,7 @@
     /* ========== HERO احترافي (يشبه الموقع الرئيسي لكن أكبر) ========== */
     .hero {
       min-height:320px;
-      background:linear-gradient(180deg, rgba(11,33,46,0.85), rgba(11,33,46,0.55)), url('hero.jpg') center/cover no-repeat;
+      background:linear-gradient(180deg, rgba(11,33,46,0.85), rgba(11,33,46,0.55)), #0b1a3a;
       color:#fff;
       display:flex;
       align-items:center;
@@ -142,7 +142,7 @@
   <nav class="ek-navbar" role="navigation" aria-label="شريط التنقل">
     <div class="ek-container">
       <a href="index.html#top" class="ek-brand" aria-label="الذهاب للرئيسية">
-        <img src="kha.jpg" alt="El Khaled Tech" class="ek-logo" loading="lazy">
+        <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" loading="lazy">
         <div>
           <div class="ek-name">El Khaled Tech</div>
           <div class="muted" style="font-size:12px">ابتكر براحتك.. والتجربة على راحتك</div>
@@ -156,11 +156,11 @@
       <ul class="ek-menu" id="ekMenu" role="menu" aria-hidden="true">
         <li><a href="index.html" class="ek-link">الرئيسية</a></li>
         <li><a href="products.html" class="ek-link">منتجاتنا</a></li>
-        <li><a href="Services.html" class="ek-link">الخدمات</a></li>
+        <li><a href="services.html" class="ek-link">الخدمات</a></li>
         <li><a href="faq.html" class="ek-link">الأسئلة</a></li>
         <li><a href="contact.html" class="ek-link">تواصل</a></li>
         <li><a href="policy.html" class="ek-link active">سياسة الاستبدال</a></li>
-        <li><a class="ek-whats" href="https://api.whatsapp.com/send?phone=2011556062656" target="_blank"><i class="fa-brands fa-whatsapp"></i> واتساب</a></li>
+        <li><a class="ek-whats" href="https://api.whatsapp.com/send?phone=201156062656" target="_blank"><i class="fa-brands fa-whatsapp"></i> واتساب</a></li>
         <li><button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع">🌙</button></li>
       </ul>
     </div>
@@ -173,7 +173,7 @@
         <h1>سياسة الاستبدال والاسترجاع</h1>
         <p>حقوقك واضحة — احنا هنا نسهّل عليك كل خطوة. اقرأ الشروط بالتفصيل، أو اضغط "ابدأ طلب" لإرسال رسالة جاهزة لواتساب.</p>
         <div class="hero-cta">
-          <a class="btn wh" id="heroWA" href="https://api.whatsapp.com/send?phone=2011556062656&text=مرحبًا%20أريد%20مساعدة%20بخصوص%20سياسة%20الاستبدال" target="_blank"><i class="fa-brands fa-whatsapp"></i> تواصل عبر واتساب</a>
+          <a class="btn wh" id="heroWA" href="https://api.whatsapp.com/send?phone=201156062656&text=مرحبًا%20أريد%20مساعدة%20بخصوص%20سياسة%20الاستبدال" target="_blank"><i class="fa-brands fa-whatsapp"></i> تواصل عبر واتساب</a>
           <button class="btn ghost" id="heroPrint"><i class="fa-solid fa-print"></i> طباعة</button>
         </div>
       </div>
@@ -292,7 +292,7 @@
 
           <hr style="margin:14px 0;border:none;border-top:1px dashed #eee">
 
-          <p style="font-size:14px"><strong>رقم الدعم:</strong> <a href="tel:+2011556062656">01156062656</a></p>
+          <p style="font-size:14px"><strong>رقم الدعم:</strong> <a href="tel:+201156062656">01156062656</a></p>
           <p style="font-size:14px"><strong>البريد:</strong> <a href="mailto:khaledmousaawwe@gmail.com">khaledmousaawwe@gmail.com</a></p>
         </div>
       </aside>
@@ -324,7 +324,7 @@
   </div>
 
   <!-- floating whatsapp and to-top -->
-  <a class="floating" id="floatingWA" href="https://api.whatsapp.com/send?phone=2011556062656" target="_blank" aria-label="واتساب">💬 واتساب</a>
+  <a class="floating" id="floatingWA" href="https://api.whatsapp.com/send?phone=201156062656" target="_blank" aria-label="واتساب">💬 واتساب</a>
   <button class="to-top" id="toTop" aria-label="الرجوع لأعلى" title="الرجوع لأعلى" style="display:none"><i class="fa-solid fa-arrow-up"></i></button>
 
   <!-- FOOTER مطابق للموقع الرئيسي -->
@@ -341,7 +341,7 @@
         <ul style="list-style:none;padding:0;margin-top:8px">
           <li><a href="index.html">الرئيسية</a></li>
        
-          <li><a href="Services.html">الخدمات</a></li>
+          <li><a href="services.html">الخدمات</a></li>
           <li><a href="contact.html">تواصل</a></li>
         </ul>
       </div>
@@ -360,7 +360,7 @@
   <!-- ========== JavaScript للتفاعلات ========= -->
   <script>
     (function(){
-      const WA = '2011556062656'; // رقم واتساب بصيغة دولية بدون +
+      const WA = '201156062656'; // رقم واتساب بصيغة دولية بدون +
       // nav burger
       const ekBurger = document.getElementById('ekBurger');
       const ekMenu = document.getElementById('ekMenu');
@@ -384,11 +384,11 @@
       // start return / exchange
       document.getElementById('startReturnBtn').addEventListener('click', ()=> {
         const msg = encodeURIComponent('مرحبًا، أود تقديم طلب استرجاع. الرجاء إرشادي في الخطوات. رقم الفاتورة (إن وجد): ');
-        window.open(https://api.whatsapp.com/send?phone=${WA}&text=${msg}, '_blank');
+        window.open(`https://api.whatsapp.com/send?phone=${WA}&text=${msg}`, '_blank');
       });
       document.getElementById('startExchangeBtn').addEventListener('click', ()=> {
         const msg = encodeURIComponent('مرحبًا، أود تقديم طلب استبدال. الرجاء إرشادي في الخطوات. رقم الفاتورة (إن وجد): ');
-        window.open(https://api.whatsapp.com/send?phone=${WA}&text=${msg}, '_blank');
+        window.open(`https://api.whatsapp.com/send?phone=${WA}&text=${msg}`, '_blank');
       });
 
       // modal open/close
@@ -446,7 +446,7 @@
           'أرفقت صورًا توضح المشكلة. الرجاء إرشادي للخطوات التالية.'
         ].filter(Boolean).join('\n');
         // افتح محادثة واتساب؛ المستخدم سيضغط attach ويرفع الصور يدوياً.
-        const url = https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(baseMsg)};
+        const url = `https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(baseMsg)}`;
         window.open(url, '_blank');
         closeModal();
       });
