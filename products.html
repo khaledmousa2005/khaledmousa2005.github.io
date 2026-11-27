@@ -6,7 +6,7 @@
   <title>المنتجات | الخالد تك</title>
   <meta name="description" content="كل منتجات الخالد تك: لابتوبات وتابلت وكمبيوتر مكتبي. ابحث وفلتر بالسعر والرام والجيل." />
   <meta name="author" content="El Khaled Tech" />
-  <meta name="theme-color" content="#0b1a3a" />
+  <meta name="theme-color" content="#060b16" />
   <meta property="og:title" content="المنتجات | الخالد تك" />
   <meta property="og:description" content="كل منتجات الخالد تك: لابتوبات وتابلت وكمبيوتر مكتبي. ابحث وفلتر بالسعر والرام والجيل." />
   <meta property="og:type" content="website" />
@@ -15,63 +15,93 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="ek-logo.png" />
   <link rel="apple-touch-icon" href="ek-logo.png" />
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light')d.classList.add('light-mode')}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body id="top">
   <nav class="ek-navbar" role="navigation" aria-label="شريط التنقل">
-    <div class="ek-container">
-      <a href="index.html" class="ek-brand">
-        <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="42" height="42" />
-        <span class="ek-name">EL KHALED TECH</span>
-        <span class="brand">ابتكر براحتك... والتجربة علي راحتك!!</span>
-      </a>
-      <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-      <ul class="ek-menu" id="ekMenu">
+    <div class="ek-topbar">
+      <div class="ek-container ek-topbar-row">
+        <a href="index.html" class="ek-brand">
+          <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="44" height="44" />
+          <span class="ek-brand-text">
+            <span class="ek-name">EL KHALED TECH</span>
+            <span class="brand">الخالد تك</span>
+          </span>
+        </a>
+        <form class="nav-search" action="products.html" method="get" role="search">
+          <input type="search" name="q" placeholder="دور على لابتوب، ماركة، مواصفة..." aria-label="ابحث في المنتجات" autocomplete="off" />
+          <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="ek-actions">
+          <button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">☀</button>
+          <a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i><span>واتساب</span></a>
+          <a href="cart.html" class="ek-cart"><i class="fa-solid fa-cart-shopping"></i><span>السلة</span><span class="cart-badge" data-cart-count>0</span></a>
+          <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="ek-catbar">
+      <ul class="ek-menu ek-container" id="ekMenu">
         <li><a href="index.html" class="ek-link">الرئيسية</a></li>
-        <li><a href="products.html" class="ek-link active">المنتجات</a></li>
+        <li><a href="products.html" class="ek-link active">كل المنتجات</a></li>
+        <li><a href="products.html?type=laptop" class="ek-link">لابتوبات</a></li>
+        <li><a href="products.html?type=tablet" class="ek-link">تابلت</a></li>
+        <li><a href="products.html?type=desktop" class="ek-link">كمبيوتر مكتبي</a></li>
+        <li><a href="products.html?type=accessory" class="ek-link">إكسسوارات</a></li>
         <li><a href="services.html" class="ek-link">الخدمات</a></li>
         <li><a href="abut.html" class="ek-link">من نحن</a></li>
         <li><a href="faq.html" class="ek-link">الأسئلة</a></li>
         <li><a href="contact.html" class="ek-link">تواصل</a></li>
-        <li><a href="cart.html" class="ek-link"><i class="fa-solid fa-cart-shopping"></i> السلة <span class="cart-badge" data-cart-count>0</span></a></li>
-        <li><a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i> واتساب</a></li>
-        <li><button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">🌙</button></li>
       </ul>
     </div>
   </nav>
-  <header class="page-head"><div class="container"><h1>منتجات الخالد تك</h1><p>ابتكر براحتك... والتجربة علي راحتك!!</p></div></header>
+
+  <header class="page-head container">
+    <h1>منتجات الخالد تك</h1>
+    <p>ابتكر براحتك... والتجربة علي راحتك!!</p>
+  </header>
+
   <section id="catalog" class="container catalog" aria-label="المنتجات">
-  
-  <div class="catalog-bar">
-    <input id="fSearch" type="search" class="search-input" placeholder="ابحث: ديل، i5، SSD، 8 جيجا، تابلت..." aria-label="بحث في المنتجات" autocomplete="off">
-    <button id="filterToggle" class="btn filter-toggle" type="button" aria-expanded="false" aria-controls="filterBox"><i class="fa-solid fa-sliders"></i> فلاتر</button>
-  </div>
-  <div class="chips" role="group" aria-label="تصنيفات سريعة">
-    <button class="chip active" data-chip="all" type="button">الكل</button>
-    <button class="chip" data-chip="new" type="button">جديد</button>
-    <button class="chip" data-chip="offers" type="button">عروض</button>
-    <button class="chip" data-type="laptop" type="button">لابتوبات</button>
-    <button class="chip" data-type="tablet" type="button">تابلت</button>
-    <button class="chip" data-type="desktop" type="button">كمبيوتر مكتبي</button>
-    <button class="chip" data-type="accessory" type="button">إكسسوارات</button>
-  </div>
-  <div id="filterBox" class="filter-box">
-    <label>النوع<select id="fType"></select></label>
-    <label>الماركة<select id="fBrand"></select></label>
-    <label>الحالة<select id="fCond"></select></label>
-    <label>الرام<select id="fRam"></select></label>
-    <label>نوع التخزين<select id="fStype"></select></label>
-    <label>الجيل<select id="fGen"></select></label>
-    <label>أقل سعر<input id="fMin" type="number" min="0" inputmode="numeric"></label>
-    <label>أعلى سعر<input id="fMax" type="number" min="0" inputmode="numeric"></label>
-    <label>الترتيب<select id="fSort"><option value="def">الافتراضي</option><option value="asc">الأرخص أولًا</option><option value="desc">الأغلى أولًا</option></select></label>
-    <button id="fReset" class="btn btn-reset" type="button">مسح الفلاتر</button>
-  </div>
-  <p id="resultCount" class="result-count" aria-live="polite"></p>
-  <div id="productGrid" class="product-grid"></div>
-  <p class="catalog-note">الأسعار والتوافر بيتأكدوا على واتساب قبل التسليم. الطلب بيتم عن طريق واتساب فقط.</p>
-</section>
+    <div class="catalog-bar">
+      <input id="fSearch" type="search" class="search-input" placeholder="ابحث: ديل، i5، SSD، 8 جيجا، تابلت..." aria-label="بحث في المنتجات" autocomplete="off">
+      <button id="filterToggle" class="btn btn-outline filter-toggle" type="button" aria-expanded="false" aria-controls="filterBox"><i class="fa-solid fa-sliders"></i> فلاتر</button>
+    </div>
+    <div class="chips" role="group" aria-label="تصنيفات سريعة">
+      <button class="chip active" data-chip="all" type="button">الكل</button>
+      <button class="chip" data-chip="new" type="button">جديد</button>
+      <button class="chip" data-chip="offers" type="button">عروض</button>
+      <button class="chip" data-type="laptop" type="button">لابتوبات</button>
+      <button class="chip" data-type="tablet" type="button">تابلت</button>
+      <button class="chip" data-type="desktop" type="button">كمبيوتر مكتبي</button>
+      <button class="chip" data-type="accessory" type="button">إكسسوارات</button>
+    </div>
+    <div class="listing-layout">
+      <aside class="listing-side" aria-label="فلاتر المنتجات">
+        <div id="filterBox" class="filter-box">
+          <label>النوع<select id="fType"></select></label>
+          <label>الماركة<select id="fBrand"></select></label>
+          <label>الحالة<select id="fCond"></select></label>
+          <label>الرام<select id="fRam"></select></label>
+          <label>نوع التخزين<select id="fStype"></select></label>
+          <label>الجيل<select id="fGen"></select></label>
+          <label>أقل سعر<input id="fMin" type="number" min="0" inputmode="numeric"></label>
+          <label>أعلى سعر<input id="fMax" type="number" min="0" inputmode="numeric"></label>
+          <label>الترتيب<select id="fSort"><option value="def">الافتراضي</option><option value="asc">الأرخص أولًا</option><option value="desc">الأغلى أولًا</option></select></label>
+          <button id="fReset" class="btn btn-reset" type="button">مسح الفلاتر</button>
+        </div>
+      </aside>
+      <div class="listing-main">
+        <p id="resultCount" class="result-count" aria-live="polite"></p>
+        <div id="productGrid" class="product-grid"></div>
+        <p class="catalog-note">الأسعار والتوافر بيتأكدوا على واتساب قبل التسليم. الطلب بيتم عن طريق واتساب فقط.</p>
+      </div>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="footer-container">

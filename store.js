@@ -93,7 +93,42 @@
       if (k === "new") st.cond = "جديد"; else if (k === "offers") st.offers = true; else if (c.dataset.type) st.type = c.dataset.type;
       sync(); render();
     }));
-    const u = new URLSearchParams(location.search); if (u.get("q")) { st.q = u.get("q"); }
+    const u = new URLSearchParams(location.search); if (u.get("q")) { st.q = u.get("q"); } if (u.get("type") && TYPES[u.get("type")]) { st.type = u.get("type"); }
   }
-  build(); bind(); sync(); render();
+  /* قسم التخفيضات: منتجات حقيقية عندها oldPrice من products-data.js بس (مفيش عروض مختلقة) */
+  function dealCard(p) {
+    const pi = priceInfo(p);
+    const save = pi.old ? Math.max(0, Math.round((1 - pi.price / pi.old) * 100)) : 0;
+    const img = '<img src="' + esc(imgSrc(p)) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'placeholder-' + esc(p.type) + '.svg\'">';
+    return '<article class="deal-card visible">' + (p.page ? '<a href="' + esc(p.page) + '">' + img + "</a>" : img) +
+      '<div class="deal-body"><h3>' + esc(p.name) + "</h3>" +
+      '<span class="price">' + (pi.old ? "<del>" + num(pi.old) + "</del> " : "") + num(pi.price) + " جنيه</span>" +
+      (save ? '<span class="deal-save">وفّر حوالي ' + save + "%</span>" : "") +
+      (pi.badge ? '<span class="badge badge-offer">' + esc(pi.badge) + "</span>" : "") +
+      '<div class="deal-actions"><button class="btn btn-primary" data-add="' + esc(p.id) + '"><i class="fa-solid fa-cart-plus"></i> أضف</button><button class="wh-btn" data-wa="' + esc(p.id) + '" aria-label="اطلب واتساب"><i class="fa-brands fa-whatsapp"></i></button></div></div></article>';
+  }
+  function deals() {
+    const sec = document.getElementById("dealsSection"); if (!sec) return;
+    const box = document.getElementById("dealsRow");
+    const list = PRODUCTS.filter(p => { const pi = priceInfo(p); return !pi.ask && pi.old; });
+    if (!list.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    box.innerHTML = list.map(dealCard).join("");
+  }
+  /* مقترح لك: اختيار من الكتالوج نفسه — الأعلى توفيرًا مع تنويع الأنواع، بدون تقييمات أو عدادات وهمية */
+  function reco() {
+    const sec = document.getElementById("recoSection"); if (!sec) return;
+    const box = document.getElementById("recoGrid");
+    const priced = PRODUCTS.filter(p => !priceInfo(p).ask);
+    if (!priced.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    const disc = p => { const pi = priceInfo(p); return pi.old ? pi.old - pi.price : 0; };
+    const byType = {};
+    priced.forEach(p => { (byType[p.type] = byType[p.type] || []).push(p); });
+    const picks = [];
+    Object.keys(byType).sort().forEach(t => { const arr = byType[t].slice().sort((a, b) => disc(b) - disc(a)); if (arr[0]) picks.push(arr[0]); });
+    priced.slice().sort((a, b) => disc(b) - disc(a)).forEach(p => { if (picks.length < 8 && picks.indexOf(p) < 0) picks.push(p); });
+    box.innerHTML = picks.slice(0, 8).map(card).join("");
+  }
+  build(); bind(); sync(); render(); deals(); reco();
 })();

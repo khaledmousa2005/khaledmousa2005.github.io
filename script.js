@@ -165,10 +165,11 @@
       burger.addEventListener("click", () => { const o = menu.classList.toggle("show"); burger.setAttribute("aria-expanded", String(o)); });
       $$(".ek-link", menu).forEach(l => l.addEventListener("click", () => menu.classList.remove("show")));
     }
+    /* الوضع الداكن هو الافتراضي؛ التبديل بيضيف light-mode على <html> وبيتخزن في localStorage */
     const btns = $$("#darkModeToggle, #darkModeToggleNav");
-    const apply = d => { document.body.classList.toggle("dark-mode", d); btns.forEach(b => b.textContent = d ? "☀" : "🌙"); };
-    apply(localStorage.getItem("theme") === "dark");
-    btns.forEach(b => b.addEventListener("click", () => { const d = !document.body.classList.contains("dark-mode"); apply(d); localStorage.setItem("theme", d ? "dark" : "light"); }));
+    const applyLight = l => { document.documentElement.classList.toggle("light-mode", l); btns.forEach(b => b.textContent = l ? "🌙" : "☀"); };
+    applyLight(localStorage.getItem("theme") === "light");
+    btns.forEach(b => b.addEventListener("click", () => { const l = !document.documentElement.classList.contains("light-mode"); applyLight(l); localStorage.setItem("theme", l ? "light" : "dark"); }));
     const top = $("#scrollTopBtn");
     const onScroll = () => { if (top) top.classList.toggle("show", (window.scrollY || 0) > 300); reveal(); };
     if (top) top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
@@ -177,7 +178,7 @@
     onScroll();
   }
   function reveal() {
-    $$(".product-card, .offer-card, .about-content, .founder-img, .why-card, .testimonial-card, .service-card, .step-card, .services-hero-card, .about-section, .about-stat-card, .founder-card").forEach(el => {
+    $$(".product-card, .offer-card, .about-content, .founder-img, .why-card, .testimonial-card, .service-card, .step-card, .services-hero-card, .about-section, .about-stat-card, .founder-card, .deal-card, .register-card").forEach(el => {
       if (el.getBoundingClientRect().top < window.innerHeight - 40) el.classList.add("visible");
     });
   }
@@ -207,7 +208,67 @@
     b.addEventListener("click", e => { e.preventDefault(); if (sel) window.open(waLink("مرحبًا، أريد الاستفسار أو حجز خدمة: " + sel), "_blank", "noopener"); });
   }
 
-  window.EK = { WHATSAPP_NUMBER, waLink, num, esc, imgSrc, priceInfo, byId, getCart, lines, totals, addToCart, setQty, removeFromCart, clearCart, applyCoupon, getCoupon, orderText, offerLive, saveCart };
-  const init = () => { ui(); ensureWidget(); wireButtons(); orderForm(); servicesPage(); refreshCart(); document.addEventListener("ek-cart", refreshCart); };
+  /* ---------- فورم التسجيل + الاقتراحات (بيبعتوا على واتساب، مفيش باك إند) ----------
+     لو خالد عمل endpoint للفورم (Formspree مثلًا) يحط الرابط هنا مرة واحدة،
+     والفورمز هتبعت عليه أولًا، ولو فشل بترجع تفتح واتساب تلقائيًا.
+     ممنوع نطلب أو نخزن باسورد في أي فورم. */
+  const FORM_ENDPOINT = "";
+  const arDigits = "٠١٢٣٤٥٦٧٨٩";
+  const normPhone = v => String(v || "").replace(/[\s-]/g, "").replace(/[٠-٩]/g, d => arDigits.indexOf(d));
+  const validPhone = v => /^01[0125][0-9]{8}$/.test(normPhone(v));
+  const validEmail = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  async function sendForm(payload, waText) {
+    if (FORM_ENDPOINT) {
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) });
+        if (r.ok) return;
+      } catch (e) { /* لو الـ endpoint فشل بنرجع للواتساب */ }
+    }
+    window.open(waLink(waText), "_blank", "noopener");
+  }
+  function wireEkForm(formSel, errSel, thanksSel, build) {
+    const f = $(formSel); if (!f) return;
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = $(errSel);
+      const res = build();
+      if (res.err) { if (err) { err.textContent = res.err; err.hidden = false; } return; }
+      if (err) err.hidden = true;
+      const btn = f.querySelector('[type="submit"]'); if (btn) btn.disabled = true;
+      await sendForm(res.payload, res.text);
+      if (btn) btn.disabled = false;
+      const th = $(thanksSel);
+      if (th) { f.hidden = true; th.hidden = false; th.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    });
+  }
+  function registerFormWire() {
+    wireEkForm("#registerForm", "#regErr", "#regThanks", () => {
+      const v = s => { const el = $(s); return el ? el.value.trim() : "" };
+      const name = v("#regName"), phone = normPhone(v("#regPhone")), email = v("#regEmail");
+      const interests = $$("#registerForm .interests input:checked").map(c => c.value);
+      if (!name) return { err: "اكتب اسمك الأول" };
+      if (!validPhone(phone)) return { err: "اكتب رقم موبايل مصري صحيح (11 رقم ويبدأ بـ 01)" };
+      if (!validEmail(email)) return { err: "البريد الإلكتروني مش مكتوب صح" };
+      const rows = ["تسجيل جديد في قايمة عروض الخالد تك:", "الاسم: " + name, "الموبايل: " + phone];
+      if (email) rows.push("البريد: " + email);
+      if (interests.length) rows.push("مهتم بـ: " + interests.join("، "));
+      return { payload: { kind: "register", name, phone, email, interests }, text: rows.join("\n") };
+    });
+  }
+  function suggestFormWire() {
+    wireEkForm("#suggestForm", "#sugErr", "#sugThanks", () => {
+      const v = s => { const el = $(s); return el ? el.value.trim() : "" };
+      const name = v("#sugName"), contact = v("#sugContact"), kind = v("#sugType") || "اقتراح", msg = v("#sugMsg");
+      if (!name) return { err: "اكتب اسمك الأول" };
+      if (msg.length < 5) return { err: "اكتب رسالتك (5 حروف على الأقل)" };
+      const rows = [kind + " - رسالة من موقع الخالد تك:", "الاسم: " + name];
+      if (contact) rows.push("التواصل: " + contact);
+      rows.push("الرسالة: " + msg);
+      return { payload: { kind, name, contact, message: msg }, text: rows.join("\n") };
+    });
+  }
+
+  window.EK = { WHATSAPP_NUMBER, waLink, num, esc, imgSrc, priceInfo, byId, getCart, lines, totals, addToCart, setQty, removeFromCart, clearCart, applyCoupon, getCoupon, orderText, offerLive, saveCart, FORM_ENDPOINT };
+  const init = () => { ui(); ensureWidget(); wireButtons(); orderForm(); servicesPage(); registerFormWire(); suggestFormWire(); refreshCart(); document.addEventListener("ek-cart", refreshCart); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
