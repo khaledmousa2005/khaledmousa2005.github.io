@@ -3,89 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سياسة الخصوصية | Privacy Policy</title>
+  <title>سياسة الخصوصية | الخالد تك</title>
+  <meta name="description" content="سياسة الخصوصية لموقع الخالد تك: جمع المعلومات، استخدامها، وحماية بياناتك." />
+  <meta name="theme-color" content="#060b16" />
+  <link rel="icon" type="image/png" href="ek-logo.png" />
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light')d.classList.add('light-mode')}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
   <style>
-    body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f5f6fa;
-      color: #333;
-      line-height: 1.8;
-    }
-    header {
-      background: #4a90e2;
-      color: #fff;
-      padding: 20px;
+    .privacy-hero {
+      padding: 40px 18px 34px;
+      background:
+        radial-gradient(480px 300px at 85% 10%, var(--accent-soft), transparent 70%),
+        var(--bg-2);
+      border-bottom: 1px solid var(--border);
       text-align: center;
       position: relative;
     }
-    header h1 {
-      margin: 0;
-      font-size: 24px;
-    }
+    .privacy-hero h1 { margin: 0; font-size: 1.7rem; font-weight: 900; }
     #langToggle {
       position: absolute;
-      top: 15px;
-      right: 20px;
-      background: #fff;
-      color: #4a90e2;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
+      top: 16px;
+      inset-inline-end: 18px;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border-accent);
+      padding: 8px 16px;
+      border-radius: 999px;
       cursor: pointer;
-      font-weight: bold;
-      transition: 0.3s;
+      font-family: inherit;
+      font-weight: 700;
+      transition: box-shadow .2s, transform .2s;
     }
-    #langToggle:hover {
-      background: #e6e6e6;
-    }
-    .container {
-      max-width: 900px;
-      margin: 30px auto;
-      background: #fff;
+    #langToggle:hover { box-shadow: var(--glow); transform: translateY(-1px); }
+    .privacy-body {
+      max-width: 860px;
+      margin: 26px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
       padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
-    h2 {
-      color: #4a90e2;
-      margin-top: 20px;
-      font-size: 20px;
-    }
-    p {
-      margin: 10px 0;
-    }
-    .emoji {
-      margin-right: 5px;
-    }
-    footer {
-      text-align: center;
-      padding: 15px;
-      background: #eee;
-      font-size: 14px;
-      margin-top: 30px;
-      border-top: 1px solid #ccc;
-    }
-    footer a {
-      color: #4a90e2;
-      text-decoration: none;
-      margin: 0 10px;
-    }
-    footer a:hover {
-      text-decoration: underline;
-    }
+    .privacy-body h2 { color: var(--accent); margin-top: 20px; font-size: 1.15rem; }
+    .privacy-body p { margin: 10px 0; color: var(--muted); }
+    .privacy-body strong { color: var(--text); }
+    .privacy-body a { font-weight: 700; }
   </style>
-  <link rel="icon" type="image/png" href="ek-logo.png" />
 </head>
-<body>
+<body id="top">
+  <nav class="ek-navbar" role="navigation" aria-label="شريط التنقل">
+    <div class="ek-topbar">
+      <div class="ek-container ek-topbar-row">
+        <a href="index.html" class="ek-brand">
+          <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="44" height="44" />
+          <span class="ek-brand-text">
+            <span class="ek-name">EL KHALED TECH</span>
+            <span class="brand">الخالد تك</span>
+          </span>
+        </a>
+        <form class="nav-search" action="products.html" method="get" role="search">
+          <input type="search" name="q" placeholder="دور على لابتوب، ماركة، مواصفة..." aria-label="ابحث في المنتجات" autocomplete="off" />
+          <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="ek-actions">
+          <button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">☀</button>
+          <a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i><span>واتساب</span></a>
+          <a href="cart.html" class="ek-cart"><i class="fa-solid fa-cart-shopping"></i><span>السلة</span><span class="cart-badge" data-cart-count>0</span></a>
+          <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="ek-catbar">
+      <ul class="ek-menu ek-container" id="ekMenu">
+        <li><a href="index.html" class="ek-link">الرئيسية</a></li>
+        <li><a href="products.html" class="ek-link">كل المنتجات</a></li>
+        <li><a href="products.html?type=laptop" class="ek-link">لابتوبات</a></li>
+        <li><a href="products.html?type=tablet" class="ek-link">تابلت</a></li>
+        <li><a href="products.html?type=desktop" class="ek-link">كمبيوتر مكتبي</a></li>
+        <li><a href="products.html?type=accessory" class="ek-link">إكسسوارات</a></li>
+        <li><a href="services.html" class="ek-link">الخدمات</a></li>
+        <li><a href="abut.html" class="ek-link">من نحن</a></li>
+        <li><a href="faq.html" class="ek-link">الأسئلة</a></li>
+        <li><a href="contact.html" class="ek-link">تواصل</a></li>
+      </ul>
+    </div>
+  </nav>
 
-  <header>
+  <header class="privacy-hero">
     <h1>🔒 سياسة الخصوصية | Privacy Policy</h1>
     <button id="langToggle">English</button>
   </header>
 
-  <div class="container" id="arabic">
+  <div class="privacy-body container" id="arabic">
     <h2>🔒 مقدمة</h2>
     <p>نحن في <strong>الخالد تك</strong> نهتم بخصوصيتك ونلتزم بحماية بياناتك الشخصية عند استخدامك لموقعنا.</p>
 
@@ -99,14 +112,14 @@
     <p>نطبق معايير أمان عالية لحماية بياناتك من الوصول غير المصرح به.</p>
 
     <h2>📞 تواصل معنا</h2>
-    <p>للاستفسارات يمكنك التواصل عبر البريد: 
-      <a href="mailto:khaledmousaawwe@gmail.com">khaledmousaawwe@gmail.com</a> 
-      أو الهاتف: 
+    <p>للاستفسارات يمكنك التواصل عبر البريد:
+      <a href="mailto:khaledmousaawwe@gmail.com">khaledmousaawwe@gmail.com</a>
+      أو الهاتف:
       <a href="tel:01156062656">01156062656</a>.
     </p>
   </div>
 
-  <div class="container" id="english" style="display:none;" dir="ltr">
+  <div class="privacy-body container" id="english" style="display:none;" dir="ltr">
     <h2>🔒 Introduction</h2>
     <p>At <strong>Elkhaled Tech</strong>, we value your privacy and are committed to protecting your personal data while using our website.</p>
 
@@ -120,20 +133,57 @@
     <p>We apply strong security standards to protect your data from unauthorized access.</p>
 
     <h2>📞 Contact Us</h2>
-    <p>For inquiries, you can reach us via email: 
-      <a href="mailto:khaledmousaawwe@gmail.com">khaledmousaawwe@gmail.com</a> 
-      or phone: 
+    <p>For inquiries, you can reach us via email:
+      <a href="mailto:khaledmousaawwe@gmail.com">khaledmousaawwe@gmail.com</a>
+      or phone:
       <a href="tel:01156062656">01156062656</a>.
     </p>
   </div>
 
-  <footer>
-    <p>© 2025 Elkhaled Tech | 
-      <a href="mailto:khaledmousaawwe@gmail.com">📧 Email</a> | 
-      <a href="tel:01156062656">📞 Phone</a>
-    </p>
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <img src="ek-watermark.png" alt="الخالد تك" class="footer-logo" width="72" height="72" loading="lazy" />
+        <h3>الخالد تك</h3>
+        <p><strong>بيع وشراء اللابتوبات وأجهزة الكمبيوتر.</strong></p>
+      </div>
+      <div class="footer-col">
+        <h2>روابط هامة</h2>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="products.html">المنتجات</a></li>
+          <li><a href="abut.html">من نحن</a></li>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <ul>
+          <li><a href="policy.html">سياسة الاسترجاع والاستبدال</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="addres.html">العنوان</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-social">
+          <h3>تابعنا</h3>
+          <div class="social-icons">
+            <a href="https://wa.me/201156062656" target="_blank" rel="noopener" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://github.com/khaledmousa2005" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="pay-note">الطلب عن طريق واتساب، وتفاصيل الدفع والتسليم بتتأكد معاك على واتساب.</p>
+    <div class="footer-bottom">
+      <p>© 2025 الخالد تك | EL KHALED TECH | جميع الحقوق محفوظة</p>
+    </div>
   </footer>
 
+  <a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="floating-whatsapp">💬 تواصل عبر واتساب</a>
+  <button id="scrollTopBtn" class="scroll-top" aria-label="الرجوع لأعلى"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="script.js" defer></script>
   <script>
     const toggleBtn = document.getElementById("langToggle");
     const arabic = document.getElementById("arabic");
@@ -151,6 +201,5 @@
       }
     });
   </script>
-
 </body>
 </html>

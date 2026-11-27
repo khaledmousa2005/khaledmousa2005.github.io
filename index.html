@@ -6,7 +6,7 @@
   <title>الخالد تك | بيع وشراء لابتوبات وكمبيوتر مستعمل وجديد</title>
   <meta name="description" content="الخالد تك: بيع وشراء لابتوبات وأجهزة كمبيوتر وتابلت مستعملة وجديدة. ابحث وفلتر بالسعر والرام والجيل واطلب عن طريق واتساب." />
   <meta name="author" content="El Khaled Tech" />
-  <meta name="theme-color" content="#0b1a3a" />
+  <meta name="theme-color" content="#060b16" />
   <meta property="og:title" content="الخالد تك | بيع وشراء لابتوبات وكمبيوتر مستعمل وجديد" />
   <meta property="og:description" content="الخالد تك: بيع وشراء لابتوبات وأجهزة كمبيوتر وتابلت مستعملة وجديدة. ابحث وفلتر بالسعر والرام والجيل واطلب عن طريق واتساب." />
   <meta property="og:type" content="website" />
@@ -15,6 +15,10 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="ek-logo.png" />
   <link rel="apple-touch-icon" href="ek-logo.png" />
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light')d.classList.add('light-mode')}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
@@ -23,97 +27,173 @@
 </head>
 <body id="top">
   <nav class="ek-navbar" role="navigation" aria-label="شريط التنقل">
-    <div class="ek-container">
-      <a href="index.html" class="ek-brand">
-        <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="42" height="42" />
-        <span class="ek-name">EL KHALED TECH</span>
-        <span class="brand">ابتكر براحتك... والتجربة علي راحتك!!</span>
-      </a>
-      <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-      <ul class="ek-menu" id="ekMenu">
+    <div class="ek-topbar">
+      <div class="ek-container ek-topbar-row">
+        <a href="index.html" class="ek-brand">
+          <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="44" height="44" />
+          <span class="ek-brand-text">
+            <span class="ek-name">EL KHALED TECH</span>
+            <span class="brand">الخالد تك</span>
+          </span>
+        </a>
+        <form class="nav-search" action="products.html" method="get" role="search">
+          <input type="search" name="q" placeholder="دور على لابتوب، ماركة، مواصفة..." aria-label="ابحث في المنتجات" autocomplete="off" />
+          <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="ek-actions">
+          <button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">☀</button>
+          <a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i><span>واتساب</span></a>
+          <a href="cart.html" class="ek-cart"><i class="fa-solid fa-cart-shopping"></i><span>السلة</span><span class="cart-badge" data-cart-count>0</span></a>
+          <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="ek-catbar">
+      <ul class="ek-menu ek-container" id="ekMenu">
         <li><a href="index.html" class="ek-link active">الرئيسية</a></li>
-        <li><a href="products.html" class="ek-link">المنتجات</a></li>
+        <li><a href="products.html" class="ek-link">كل المنتجات</a></li>
+        <li><a href="products.html?type=laptop" class="ek-link">لابتوبات</a></li>
+        <li><a href="products.html?type=tablet" class="ek-link">تابلت</a></li>
+        <li><a href="products.html?type=desktop" class="ek-link">كمبيوتر مكتبي</a></li>
+        <li><a href="products.html?type=accessory" class="ek-link">إكسسوارات</a></li>
         <li><a href="services.html" class="ek-link">الخدمات</a></li>
         <li><a href="abut.html" class="ek-link">من نحن</a></li>
         <li><a href="faq.html" class="ek-link">الأسئلة</a></li>
         <li><a href="contact.html" class="ek-link">تواصل</a></li>
-        <li><a href="cart.html" class="ek-link"><i class="fa-solid fa-cart-shopping"></i> السلة <span class="cart-badge" data-cart-count>0</span></a></li>
-        <li><a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i> واتساب</a></li>
-        <li><button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">🌙</button></li>
       </ul>
     </div>
   </nav>
 
-  <!-- HERO + HEADER -->
-  <header class="header" id="hero">
+  <!-- HERO: تصميم CSS/SVG بالكامل -->
+  <header class="hero" id="hero">
+    <div class="hero-fx" aria-hidden="true"></div>
     <div class="container hero-main">
       <div class="hero-text">
-        <h1>لابتوبات وكمبيوتر مستعمل بحالة الزيرو داخل مصر</h1>
+        <span class="hero-eyebrow"><i class="fa-solid fa-bolt"></i> الخالد تك | EL KHALED TECH</span>
+        <h1>لابتوبات وكمبيوتر <span class="grad">مستعمل بحالة الزيرو</span> داخل مصر</h1>
         <p class="hero-subtitle">
           أجهزة من الجيل الثاني حتى السادس بحالة ممتازة، ضمان حقيقي، فحص فني كامل،
           وشحن لحد باب البيت في كل المحافظات.
         </p>
-
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary"><i class="fa-solid fa-laptop"></i> شوف المنتجات</a>
+          <a href="https://wa.me/201156062656?text=%D8%A7%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A7%D8%AC%D9%87%D8%B2%D9%87"
+             target="_blank" rel="noopener" class="wh-btn">
+            <i class="fa-brands fa-whatsapp"></i> تواصل على واتساب
+          </a>
+        </div>
         <ul class="hero-bullets">
           <li><i class="fa-solid fa-circle-check"></i> فحص قبل التسليم + تجربة قبل الدفع</li>
           <li><i class="fa-solid fa-circle-check"></i> ضمان استبدال في حالة عيب صناعة</li>
           <li><i class="fa-solid fa-circle-check"></i> خصومات خاصة للطلاب وأصحاب المشاريع</li>
         </ul>
-
-        <div class="hero-actions">
-          <a href="#catalog" class="btn btn-primary">شوف المنتجات</a>
-          <a href="https://wa.me/201156062656?text=%D8%A7%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%A7%D8%AC%D9%87%D8%B2%D9%87"
-             target="_blank" rel="noopener"
-             class="btn btn-outline">
-            تواصل على واتساب
-          </a>
-        </div>
       </div>
 
       <div class="hero-media">
-        <img src="website desktop banner.webp" width="600" height="400" fetchpriority="high"
-             alt="عرض منتجات El Khaled Tech"
-             class="hero-img" />
+        <div class="hero-panel">
+          <svg viewBox="0 0 420 300" role="img" aria-label="رسم توضيحي للابتوب الخالد تك">
+            <defs>
+              <linearGradient id="ekScreen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0e1628"/>
+                <stop offset="1" stop-color="#121c33"/>
+              </linearGradient>
+              <linearGradient id="ekGlow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+            <!-- مسارات دوائر إلكترونية -->
+            <g stroke="#22d3ee" stroke-width="1.5" fill="none" opacity=".45">
+              <path d="M20 40 H70 V90 H105"/>
+              <path d="M400 60 H350 V110 H318"/>
+              <path d="M24 240 H80 V200 H105"/>
+              <path d="M396 250 H340 V205 H318"/>
+              <path d="M210 20 V40"/>
+              <circle cx="20" cy="40" r="4" fill="#22d3ee" stroke="none"/>
+              <circle cx="400" cy="60" r="4" fill="#22d3ee" stroke="none"/>
+              <circle cx="24" cy="240" r="4" fill="#22d3ee" stroke="none"/>
+              <circle cx="396" cy="250" r="4" fill="#22d3ee" stroke="none"/>
+              <circle cx="210" cy="20" r="4" fill="#3b82f6" stroke="none"/>
+            </g>
+            <!-- اللابتوب -->
+            <g>
+              <rect x="105" y="55" width="210" height="140" rx="12" fill="url(#ekScreen)" stroke="url(#ekGlow)" stroke-width="2.5"/>
+              <rect x="118" y="68" width="184" height="114" rx="8" fill="#060b16"/>
+              <circle cx="210" cy="125" r="34" fill="none" stroke="url(#ekGlow)" stroke-width="5"/>
+              <line x1="228" y1="143" x2="246" y2="162" stroke="url(#ekGlow)" stroke-width="7" stroke-linecap="round"/>
+              <text x="210" y="137" text-anchor="middle" font-family="Orbitron, Cairo, sans-serif" font-size="30" font-weight="800" fill="#e8eefb">EK</text>
+              <path d="M85 205 L335 205 L355 232 Q210 248 65 232 Z" fill="#16223e" stroke="#22d3ee" stroke-width="1.5" opacity=".95"/>
+              <rect x="175" y="210" width="70" height="7" rx="3.5" fill="#22d3ee" opacity=".55"/>
+            </g>
+            <!-- نبضات -->
+            <g fill="#22d3ee">
+              <circle cx="105" cy="55" r="3"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>
+              <circle cx="315" cy="195" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></circle>
+            </g>
+          </svg>
+          <div class="hero-chip-row">
+            <span class="hero-chip">فحص فني كامل</span>
+            <span class="hero-chip">ضمان استبدال</span>
+            <span class="hero-chip">شحن لكل المحافظات</span>
+            <span class="hero-chip">طلب عبر واتساب</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  
-  <div class="not container"><h3>العروض الحالية والمنتجات المتاحة 👇</h3></div>
+  <!-- التخفيضات والعروض (بتظهر بس من بيانات حقيقية: oldPrice أو عرض مفعّل) -->
+  <section id="dealsSection" class="deals-section container" hidden aria-label="التخفيضات والعروض">
+    <div class="section-head">
+      <h2 class="section-title">تخفيضات شغالة</h2>
+      <span class="section-sub">خصومات من أسعارنا الأصلية، والتوافر بيتأكد على واتساب</span>
+    </div>
+    <div id="dealsRow" class="deals-row"></div>
+  </section>
 
-  <section id="catalog" class="container catalog" aria-label="المنتجات">
-  <h2 class="section-title">منتجاتنا</h2>
-  <div class="catalog-bar">
-    <input id="fSearch" type="search" class="search-input" placeholder="ابحث: ديل، i5، SSD، 8 جيجا، تابلت..." aria-label="بحث في المنتجات" autocomplete="off">
-    <button id="filterToggle" class="btn filter-toggle" type="button" aria-expanded="false" aria-controls="filterBox"><i class="fa-solid fa-sliders"></i> فلاتر</button>
-  </div>
-  <div class="chips" role="group" aria-label="تصنيفات سريعة">
-    <button class="chip active" data-chip="all" type="button">الكل</button>
-    <button class="chip" data-chip="new" type="button">جديد</button>
-    <button class="chip" data-chip="offers" type="button">عروض</button>
-    <button class="chip" data-type="laptop" type="button">لابتوبات</button>
-    <button class="chip" data-type="tablet" type="button">تابلت</button>
-    <button class="chip" data-type="desktop" type="button">كمبيوتر مكتبي</button>
-    <button class="chip" data-type="accessory" type="button">إكسسوارات</button>
-  </div>
-  <div id="filterBox" class="filter-box">
-    <label>النوع<select id="fType"></select></label>
-    <label>الماركة<select id="fBrand"></select></label>
-    <label>الحالة<select id="fCond"></select></label>
-    <label>الرام<select id="fRam"></select></label>
-    <label>نوع التخزين<select id="fStype"></select></label>
-    <label>الجيل<select id="fGen"></select></label>
-    <label>أقل سعر<input id="fMin" type="number" min="0" inputmode="numeric"></label>
-    <label>أعلى سعر<input id="fMax" type="number" min="0" inputmode="numeric"></label>
-    <label>الترتيب<select id="fSort"><option value="def">الافتراضي</option><option value="asc">الأرخص أولًا</option><option value="desc">الأغلى أولًا</option></select></label>
-    <button id="fReset" class="btn btn-reset" type="button">مسح الفلاتر</button>
-  </div>
-  <p id="resultCount" class="result-count" aria-live="polite"></p>
-  <div id="productGrid" class="product-grid"></div>
-  <p class="catalog-note">الأسعار والتوافر بيتأكدوا على واتساب قبل التسليم. الطلب بيتم عن طريق واتساب فقط.</p>
-</section>
+  <!-- مقترح لك (من الكتالوج الحالي، بدون تقييمات وهمية) -->
+  <section id="recoSection" class="reco-section container" hidden aria-label="مقترح لك">
+    <div class="section-head">
+      <h2 class="section-title">مقترح لك</h2>
+      <span class="section-sub">اختيارات متنوعة من المنتجات المتاحة حاليًا</span>
+    </div>
+    <div id="recoGrid" class="product-grid reco-grid"></div>
+  </section>
 
-  
+  <section id="catalog" class="container catalog inline-filters" aria-label="المنتجات">
+    <div class="section-head">
+      <h2 class="section-title">كل المنتجات</h2>
+      <p id="resultCount" class="result-count" aria-live="polite"></p>
+    </div>
+    <div class="catalog-bar">
+      <input id="fSearch" type="search" class="search-input" placeholder="ابحث: ديل، i5، SSD، 8 جيجا، تابلت..." aria-label="بحث في المنتجات" autocomplete="off">
+      <button id="filterToggle" class="btn btn-outline filter-toggle" type="button" aria-expanded="false" aria-controls="filterBox"><i class="fa-solid fa-sliders"></i> فلاتر</button>
+    </div>
+    <div class="chips" role="group" aria-label="تصنيفات سريعة">
+      <button class="chip active" data-chip="all" type="button">الكل</button>
+      <button class="chip" data-chip="new" type="button">جديد</button>
+      <button class="chip" data-chip="offers" type="button">عروض</button>
+      <button class="chip" data-type="laptop" type="button">لابتوبات</button>
+      <button class="chip" data-type="tablet" type="button">تابلت</button>
+      <button class="chip" data-type="desktop" type="button">كمبيوتر مكتبي</button>
+      <button class="chip" data-type="accessory" type="button">إكسسوارات</button>
+    </div>
+    <div id="filterBox" class="filter-box">
+      <label>النوع<select id="fType"></select></label>
+      <label>الماركة<select id="fBrand"></select></label>
+      <label>الحالة<select id="fCond"></select></label>
+      <label>الرام<select id="fRam"></select></label>
+      <label>نوع التخزين<select id="fStype"></select></label>
+      <label>الجيل<select id="fGen"></select></label>
+      <label>أقل سعر<input id="fMin" type="number" min="0" inputmode="numeric"></label>
+      <label>أعلى سعر<input id="fMax" type="number" min="0" inputmode="numeric"></label>
+      <label>الترتيب<select id="fSort"><option value="def">الافتراضي</option><option value="asc">الأرخص أولًا</option><option value="desc">الأغلى أولًا</option></select></label>
+      <button id="fReset" class="btn btn-reset" type="button">مسح الفلاتر</button>
+    </div>
+    <div id="productGrid" class="product-grid"></div>
+    <p class="catalog-note">الأسعار والتوافر بيتأكدوا على واتساب قبل التسليم. الطلب بيتم عن طريق واتساب فقط.</p>
+  </section>
+
   <!-- WHY US -->
   <section id="why-us" class="why-us container" aria-label="ليه تختار الخالد تك؟">
     <h2 class="section-title">ليه تختار الخالد تك؟</h2>
@@ -136,28 +216,47 @@
     </div>
   </section>
 
-  <!-- TESTIMONIALS -->
-  <section id="testimonials" class="testimonials container" aria-label="آراء عملائنا">
-    <h2 class="section-title">آراء عملائنا</h2>
-    <div class="testimonials-grid">
-      <article class="testimonial-card">
-        <p class="testimonial-text">
-          "اشتريت لابتوب للدراسة، الجهاز حالته ممتازة والتعامل كان محترم جدًا والشحن وصل أسرع مما توقعت."
+  <!-- التسجيل في قايمة العروض -->
+  <section id="register" class="register-section container" aria-label="سجل معانا">
+    <div class="register-card">
+      <div class="register-text">
+        <h2 class="section-title">سجّل معانا وانضم لقايمة العروض</h2>
+        <p>
+          سيب بياناتك ويوصلك كل جديد: الأجهزة اللي بتنزل، العروض الحقيقية أول ما تتفعل،
+          ونصايح تقنية على واتساب.
         </p>
-        <p class="testimonial-author">محمد - طالب جامعي</p>
-      </article>
-      <article class="testimonial-card">
-        <p class="testimonial-text">
-          "أجهزة قوية وسعر مناسب جدًا لشغلي في الجرافيك، وفريق الدعم كان متعاون بعد الشراء."
+        <p>
+          التسجيل بيتم برسالة واتساب جاهزة، مفيش حسابات ولا كلمات سر.
+          لو حابب تشيل اسمك من القايمة في أي وقت، ابعتلنا "إلغاء" على واتساب.
         </p>
-        <p class="testimonial-author">أحمد - مصمم جرافيك</p>
-      </article>
-      <article class="testimonial-card">
-        <p class="testimonial-text">
-          "جبت جهازين لمكتب حسابات، التجربة كانت سهلة من أول اختيار المنتج لحد الاستلام."
-        </p>
-        <p class="testimonial-author">أ. منى - صاحبة مكتب خدمات</p>
-      </article>
+      </div>
+      <form id="registerForm" class="ek-form" novalidate>
+        <label>الاسم الكامل
+          <input id="regName" autocomplete="name" placeholder="اكتب اسمك" />
+        </label>
+        <label>رقم الموبايل
+          <input id="regPhone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" />
+        </label>
+        <label>البريد الإلكتروني (اختياري)
+          <input id="regEmail" type="email" autocomplete="email" placeholder="example@email.com" />
+        </label>
+        <fieldset class="interests">
+          <legend>مهتم بـ (اختياري)</legend>
+          <label><input type="checkbox" value="لابتوبات" /> لابتوبات</label>
+          <label><input type="checkbox" value="تابلت" /> تابلت</label>
+          <label><input type="checkbox" value="كمبيوتر مكتبي" /> كمبيوتر مكتبي</label>
+          <label><input type="checkbox" value="إكسسوارات وقطع غيار" /> إكسسوارات وقطع غيار</label>
+          <label><input type="checkbox" value="العروض والخصومات" /> العروض والخصومات</label>
+        </fieldset>
+        <p id="regErr" class="form-err" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> سجّل دلوقتي</button>
+        <p class="muted small">الضغط على التسجيل بيفتح رسالة واتساب جاهزة، دوس إرسال وخلاص.</p>
+      </form>
+      <div id="regThanks" class="thanks-state" hidden>
+        <span class="big">✅</span>
+        <b>تمام، رسالتك جهزت!</b>
+        <p>لو واتساب اتفتح، دوس إرسال عشان يوصلنا التسجيل. هنرد عليك بأقرب وقت.</p>
+      </div>
     </div>
   </section>
 
@@ -195,11 +294,10 @@
       <label for="address">عنوان الشحن</label>
       <textarea id="address" name="address" required></textarea>
 
-      <button type="submit" class="submit-wh">إرسال الطلب عبر واتساب</button>
+      <button type="submit" class="submit-wh"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب عبر واتساب</button>
     </form>
   </section>
 
-  
   <a class="delv" href="services.html">خدمات الدعم الفني والتقني</a>
 
   <!-- ABOUT -->
@@ -240,34 +338,18 @@
   <section id="partners" class="container" aria-label="الماركات">
     <h2 class="section-title">ماركات بنتعامل معاها</h2>
     <div class="partners-grid">
-      <div class="partner-card">
-        <img src="hp.jpg" alt="HP" loading="lazy" />
-      </div>
-      <div class="partner-card">
-        <img src="Dell-Emblem.jpg" alt="Dell" loading="lazy" />
-      </div>
-      <div class="partner-card">
-        <img src="apple-.jpg" alt="Apple" loading="lazy" />
-      </div>
-      <div class="partner-card">
-        <img src="lenovo.jpeg" alt="Lenovo" loading="lazy" />
-      </div>
-      <div class="partner-card">
-        <img src="Samsung-Logo.jpg" alt="Samsung" loading="lazy" />
-      </div>
-      <div class="partner-card">
-        <img src="asus.jpeg" alt="Asus" loading="lazy" />
-      </div>
-      <div class="partner-card">
-        <img src="Fujitsu-Logo.svg.png" alt="Fujitsu" loading="lazy" />
-      </div>
-      <div class="partner-card">
-        <img src="acer-logo-acer-icon-free-free-vector.jpg" alt="Acer" loading="lazy" />
-      </div>
+      <div class="partner-card"><img src="hp.jpg" alt="HP" loading="lazy" /></div>
+      <div class="partner-card"><img src="Dell-Emblem.jpg" alt="Dell" loading="lazy" /></div>
+      <div class="partner-card"><img src="apple-.jpg" alt="Apple" loading="lazy" /></div>
+      <div class="partner-card"><img src="lenovo.jpeg" alt="Lenovo" loading="lazy" /></div>
+      <div class="partner-card"><img src="Samsung-Logo.jpg" alt="Samsung" loading="lazy" /></div>
+      <div class="partner-card"><img src="asus.jpeg" alt="Asus" loading="lazy" /></div>
+      <div class="partner-card"><img src="Fujitsu-Logo.svg.png" alt="Fujitsu" loading="lazy" /></div>
+      <div class="partner-card"><img src="acer-logo-acer-icon-free-free-vector.jpg" alt="Acer" loading="lazy" /></div>
     </div>
   </section>
 
-    <footer class="footer">
+  <footer class="footer">
     <div class="footer-container">
       <div class="footer-col">
         <img src="ek-watermark.png" alt="الخالد تك" class="footer-logo" width="72" height="72" loading="lazy" />

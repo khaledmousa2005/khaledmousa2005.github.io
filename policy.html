@@ -10,158 +10,99 @@
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
   <!-- Font Awesome للأيقونات -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light')d.classList.add('light-mode')}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <style>
-    /* ========== متغيرات عامة ========== */
-    :root{
-      --accent:#2c3e50;
-      --accent-2:#3498db;
-      --muted:#6b6f76;
-      --bg:#f5f7fb;
-      --card:#ffffff;
-      --success:#25d366;
-      --danger:#e74c3c;
-      --maxW:1200px;
-      --radius:12px;
-    }
-
-    /* ========== قاعدة ========== */
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;font-family:"Tajawal", Arial, sans-serif;background:var(--bg);color:#111;line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;height:auto;display:block}
-    .container{max-width:var(--maxW);margin:0 auto;padding:0 18px}
-
-    /* ========== NAVBAR مطابق للموقع الرئيسي ========== */
-    .ek-navbar{position:sticky;top:0;z-index:10000;background:linear-gradient(135deg,#2c3e50 0%,var(--accent) 100%);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-    .ek-container{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;max-width:var(--maxW);margin:0 auto}
-    .ek-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-    .ek-logo{width:48px;height:48px;border-radius:10px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-    .ek-name{font-weight:800}
-    .ek-burger{display:none;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 10px;border-radius:10px;cursor:pointer}
-    .ek-menu{list-style:none;display:flex;align-items:center;gap:12px;margin:0;padding:0}
-    .ek-menu li{display:flex;align-items:center}
-    .ek-link{color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;transition:.25s;font-weight:600;opacity:.95}
-    .ek-link:hover{background:rgba(255,255,255,.12)}
-    .ek-link.active{background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-    .ek-whats{background:linear-gradient(90deg,var(--success),#128c7e);color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:800}
-    .ek-dark-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 10px;border-radius:10px;cursor:pointer}
-
-    /* ========== HERO احترافي (يشبه الموقع الرئيسي لكن أكبر) ========== */
-    .hero {
-      min-height:320px;
-      background:linear-gradient(180deg, rgba(11,33,46,0.85), rgba(11,33,46,0.55)), #0b1a3a;
-      color:#fff;
-      display:flex;
-      align-items:center;
-      padding:40px 0;
-    }
+    /* صفحة السياسة: تنسيقات خاصة فوق الثيم الموحد (styles.css) */
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+    .hero{min-height:300px;background:radial-gradient(520px 320px at 80% 0%, var(--accent-soft), transparent 70%), linear-gradient(180deg, var(--bg-2), var(--bg));display:flex;align-items:center;padding:44px 0;border-bottom:1px solid var(--border)}
     .hero .hero-grid{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
     .hero-left{flex:1;min-width:260px}
-    .hero-left h1{font-size:30px;margin:0 0 8px}
-    .hero-left p{opacity:.95;margin:0 0 12px;color:#e6f0f7}
+    .hero-left h1{font-size:1.9rem;margin:0 0 8px;font-weight:900}
+    .hero-left p{margin:0 0 14px;color:var(--muted)}
     .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
-    .btn {display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:800}
-    .btn.wh{background:var(--success);color:#fff}
-    .btn.ghost{background:rgba(255,255,255,.08);color:#fff}
+    .btn.wh{background:linear-gradient(135deg,var(--wa),var(--wa-2));color:#04160a}
+    .btn.ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
     .hero-highlights{display:flex;gap:12px}
-    .highlight{background:rgba(255,255,255,.04);padding:10px 14px;border-radius:10px;text-align:center;min-width:110px}
-    .highlight i{font-size:20px;margin-bottom:6px;display:block;color:var(--accent-2)}
-
-    /* ========== MAIN GRID ========== */
+    .highlight{background:var(--surface);border:1px solid var(--border);padding:12px 16px;border-radius:12px;text-align:center;min-width:110px}
+    .highlight i{font-size:20px;margin-bottom:6px;display:block;color:var(--accent)}
     .main{padding:28px 0}
-    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;max-width:var(--maxW);margin:0 auto;padding:0 18px}
-    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 12px 34px rgba(0,0,0,0.06);padding:18px}
-
-    /* article */
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;max-width:var(--maxw);margin:0 auto;padding:0 18px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
     .policy-article h2{color:var(--accent);margin-top:0}
-    .policy-article h3{color:var(--accent-2);margin-top:14px}
+    .policy-article h3{color:var(--accent);margin-top:14px;font-size:1.05rem}
     .policy-article ul, .policy-article ol{padding-inline:18px;color:var(--muted)}
-    .note{background:#fff7e6;border:1px solid #ffecce;padding:12px;border-radius:8px;color:#7a531a;margin-top:12px}
-
-    /* aside */
+    .policy-article p{color:var(--muted)}
+    .policy-article strong{color:var(--text)}
+    .note{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);padding:12px;border-radius:10px;color:var(--gold);margin-top:12px}
+    html.light-mode .note{color:#92600a}
     .aside .aside-actions{display:flex;flex-direction:column;gap:10px}
-    .btn.full{width:100%;padding:12px;background:linear-gradient(90deg,var(--accent-2),#c77a00);color:#fff;border-radius:10px}
-    .btn.outline{background:transparent;border:1px solid var(--accent-2);color:var(--accent);padding:10px;border-radius:10px}
-
-    /* checklist */
+    .btn.full{width:100%;padding:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent)}
+    .btn.outline{background:transparent;border:1px solid var(--border-accent);color:var(--accent);padding:10px}
     .checklist{display:grid;gap:8px;margin-top:10px}
-    .checklist .item{display:flex;gap:10px;align-items:center}
-    .checklist .item i{color:var(--accent-2);width:26px;text-align:center}
-
-    /* modal (رفع صور + نموذج) */
-    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);z-index:1200;opacity:0;pointer-events:none;transition:opacity .18s}
+    .checklist .item{display:flex;gap:10px;align-items:center;color:var(--muted)}
+    .checklist .item i{color:var(--accent);width:26px;text-align:center}
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,18,.72);z-index:1200;opacity:0;pointer-events:none;transition:opacity .18s}
     .modal.open{opacity:1;pointer-events:auto}
-    .modal .modal-body{background:var(--card);width:100%;max-width:720px;border-radius:12px;padding:18px;position:relative;box-shadow:0 18px 50px rgba(0,0,0,.3)}
-    .modal .close{position:absolute;left:14px;top:10px;background:transparent;border:none;font-size:22px;cursor:pointer}
-
-    /* file thumbnails */
+    .modal .modal-body{background:var(--surface);border:1px solid var(--border-accent);width:100%;max-width:720px;border-radius:14px;padding:18px;position:relative;box-shadow:var(--shadow)}
+    .modal .close{position:absolute;left:14px;top:10px;background:transparent;border:none;font-size:22px;cursor:pointer;color:var(--muted)}
     .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .thumb{width:80px;height:80px;border-radius:8px;overflow:hidden;border:1px solid #eee;display:flex;align-items:center;justify-content:center;background:#fafafa}
-
-    /* floating whatsapp */
-    .floating{position:fixed;bottom:18px;left:18px;background:var(--success);color:#fff;padding:14px;border-radius:50px;z-index:1300;box-shadow:0 12px 30px rgba(0,0,0,.18);text-decoration:none;font-weight:800}
-
-    /* scroll top */
-    .to-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;z-index:1300;border:none}
-
-    /* footer */
-    .footer{background:linear-gradient(180deg,#243447,#1e2a33);color:#eee;padding:28px 18px;margin-top:30px}
-    .footer .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:var(--maxW);margin:0 auto}
-    .footer .logo-row{display:flex;gap:12px;align-items:center}
-    .footer a{color:#cfe8f2}
-    .footer{
-        border-radius: 18px;
-    }
-
-    /* responsive */
+    .thumb{width:80px;height:80px;border-radius:8px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:var(--surface-2)}
+    .floating{position:fixed;bottom:18px;inset-inline-start:18px;background:linear-gradient(135deg,var(--wa),var(--wa-2));color:#04160a;padding:12px 18px;border-radius:999px;z-index:1300;box-shadow:0 6px 22px rgba(34,197,94,.4);font-weight:800;text-decoration:none}
+    .to-top{position:fixed;inset-inline-end:18px;bottom:18px;width:44px;height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-accent);color:var(--accent);display:flex;align-items:center;justify-content:center;z-index:1300;cursor:pointer}
     @media (max-width:980px){
-      .ek-burger{display:inline-block}
-      .ek-menu{position:fixed;inset-inline:0;top:62px;background:linear-gradient(180deg,#243447,#1e2a33);display:flex;flex-direction:column;gap:8px;padding:12px;transform:translateY(-120%);transition:transform .25s;max-height:78vh;overflow:auto}
-      .ek-menu.show{transform:translateY(0)}
       .grid{grid-template-columns:1fr}
-      .hero{min-height:240px;padding:22px 0}
+      .hero{min-height:220px;padding:24px 0}
       .hero-highlights{display:none}
       .aside{order:2}
     }
-
-    /* print */
     @media print{
-      nav, .floating, .ek-burger, .ek-menu, .to-top, .floating {display:none!important}
+      nav, .floating, .to-top{display:none!important}
       .modal{display:none!important}
-      body{background:#fff}
+      body{background:#fff;color:#000}
     }
-
-    /* small UX touches */
     .muted{color:var(--muted);font-size:14px}
-    .kbd{background:#f3f4f6;border-radius:6px;padding:4px 8px;font-weight:700}
+    .kbd{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-weight:700}
   </style>
 </head>
 <body>
 
   <!-- NAVBAR -->
   <nav class="ek-navbar" role="navigation" aria-label="شريط التنقل">
-    <div class="ek-container">
-      <a href="index.html#top" class="ek-brand" aria-label="الذهاب للرئيسية">
-        <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" loading="lazy">
-        <div>
-          <div class="ek-name">El Khaled Tech</div>
-          <div class="muted" style="font-size:12px">ابتكر براحتك.. والتجربة على راحتك</div>
+    <div class="ek-topbar">
+      <div class="ek-container ek-topbar-row">
+        <a href="index.html" class="ek-brand">
+          <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="44" height="44" />
+          <span class="ek-brand-text">
+            <span class="ek-name">EL KHALED TECH</span>
+            <span class="brand">الخالد تك</span>
+          </span>
+        </a>
+        <form class="nav-search" action="products.html" method="get" role="search">
+          <input type="search" name="q" placeholder="دور على لابتوب، ماركة، مواصفة..." aria-label="ابحث في المنتجات" autocomplete="off" />
+          <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="ek-actions">
+          <button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">☀</button>
+          <a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i><span>واتساب</span></a>
+          <a href="cart.html" class="ek-cart"><i class="fa-solid fa-cart-shopping"></i><span>السلة</span><span class="cart-badge" data-cart-count>0</span></a>
+          <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
         </div>
-      </a>
-
-      <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-
-      <ul class="ek-menu" id="ekMenu" role="menu" aria-hidden="true">
+      </div>
+    </div>
+    <div class="ek-catbar">
+      <ul class="ek-menu ek-container" id="ekMenu">
         <li><a href="index.html" class="ek-link">الرئيسية</a></li>
-        <li><a href="products.html" class="ek-link">منتجاتنا</a></li>
+        <li><a href="products.html" class="ek-link">كل المنتجات</a></li>
+        <li><a href="products.html?type=laptop" class="ek-link">لابتوبات</a></li>
+        <li><a href="products.html?type=tablet" class="ek-link">تابلت</a></li>
+        <li><a href="products.html?type=desktop" class="ek-link">كمبيوتر مكتبي</a></li>
+        <li><a href="products.html?type=accessory" class="ek-link">إكسسوارات</a></li>
         <li><a href="services.html" class="ek-link">الخدمات</a></li>
+        <li><a href="abut.html" class="ek-link">من نحن</a></li>
         <li><a href="faq.html" class="ek-link">الأسئلة</a></li>
         <li><a href="contact.html" class="ek-link">تواصل</a></li>
-        <li><a href="policy.html" class="ek-link active">سياسة الاستبدال</a></li>
-        <li><a class="ek-whats" href="https://api.whatsapp.com/send?phone=201156062656" target="_blank"><i class="fa-brands fa-whatsapp"></i> واتساب</a></li>
-        <li><button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع">🌙</button></li>
       </ul>
     </div>
   </nav>
@@ -329,38 +270,55 @@
 
   <!-- FOOTER مطابق للموقع الرئيسي -->
   <footer class="footer" role="contentinfo">
-    <div class="footer-grid container">
-      <div>
-        <div class="logo-row"><img src="kha.jpg" alt="El Khaled Tech" style="width:56px;border-radius:10px;margin-inline-start:8px"><div>
-          <strong>الخالد تك</strong><div class="muted">بيع وشراء وصيانة أجهزة الكمبيوتر واللابتوبات</div>
-        </div></div>
+    <div class="footer-container">
+      <div class="footer-col">
+        <img src="ek-watermark.png" alt="الخالد تك" class="footer-logo" width="72" height="72" loading="lazy" />
+        <h3>الخالد تك</h3>
+        <p><strong>بيع وشراء اللابتوبات وأجهزة الكمبيوتر.</strong></p>
       </div>
-
-      <div>
-        <h4>روابط سريعة</h4>
-        <ul style="list-style:none;padding:0;margin-top:8px">
+      <div class="footer-col">
+        <h2>روابط هامة</h2>
+        <ul>
           <li><a href="index.html">الرئيسية</a></li>
-       
-          <li><a href="services.html">الخدمات</a></li>
-          <li><a href="contact.html">تواصل</a></li>
+          <li><a href="products.html">المنتجات</a></li>
+          <li><a href="abut.html">من نحن</a></li>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
         </ul>
       </div>
-
-      <div>
-        <h4>تواصل معنا</h4>
-        <p class="muted"><i class="fa-solid fa-phone"></i> 01156062656</p>
-        <p class="muted"><i class="fa-solid fa-location-dot"></i> بني سويف - الواسطي - هرم ميدوم</p>
-        <p class="muted"><i class="fa-solid fa-envelope"></i> khaledmousaawwe@gmail.com</p>
+      <div class="footer-col">
+        <ul>
+          <li><a href="policy.html">سياسة الاسترجاع والاستبدال</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="addres.html">العنوان</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-social">
+          <h3>تابعنا</h3>
+          <div class="social-icons">
+            <a href="https://wa.me/201156062656" target="_blank" rel="noopener" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://github.com/khaledmousa2005" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
       </div>
     </div>
-
-    <div style="text-align:center;padding-top:18px;color:#cfd8dc;">© 2025 الخالد تك | جميع الحقوق محفوظة</div>
+    <p class="pay-note">الطلب عن طريق واتساب، وتفاصيل الدفع والتسليم بتتأكد معاك على واتساب.</p>
+    <div class="footer-bottom">
+      <p>© 2025 الخالد تك | EL KHALED TECH | جميع الحقوق محفوظة</p>
+    </div>
   </footer>
 
   <!-- ========== JavaScript للتفاعلات ========= -->
   <script>
     (function(){
       const WA = '201156062656'; // رقم واتساب بصيغة دولية بدون +
+      // تبديل الوضع الداكن/الفاتح
+      const dmBtn = document.getElementById('darkModeToggleNav');
+      const applyLightMode = l => { document.documentElement.classList.toggle('light-mode', l); if (dmBtn) dmBtn.textContent = l ? '🌙' : '☀'; };
+      applyLightMode(localStorage.getItem('theme') === 'light');
+      dmBtn && dmBtn.addEventListener('click', () => { const l = !document.documentElement.classList.contains('light-mode'); applyLightMode(l); try{localStorage.setItem('theme', l ? 'light' : 'dark')}catch(e){} });
+
       // nav burger
       const ekBurger = document.getElementById('ekBurger');
       const ekMenu = document.getElementById('ekMenu');

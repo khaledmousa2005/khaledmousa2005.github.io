@@ -1,181 +1,55 @@
-body {
-  font-family: "Cairo", Tahoma, Arial, sans-serif;
-}
+/* addres.css — صفحة العنوان (ثيم الخالد تك الموحد) */
 
 /* هيرو العنوان */
 .address-hero {
-  background: linear-gradient(135deg, #0f2027, #2c5364);
-  color: #fff;
-  padding: 30px 16px 40px;
+  padding: 40px 16px 44px;
+  background:
+    radial-gradient(480px 300px at 85% 10%, var(--accent-soft), transparent 70%),
+    var(--bg-2);
+  border-bottom: 1px solid var(--border);
   margin-bottom: 20px;
 }
-
 .address-hero-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  gap: 22px;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  display: flex; gap: 22px; align-items: center; justify-content: space-between; flex-wrap: wrap;
 }
-
-.address-hero-text {
-  flex: 1.4;
-}
-
-.address-hero-text h1 {
-  font-size: 2rem;
-  margin-bottom: 10px;
-}
-
+.address-hero-text { flex: 1.4; min-width: 260px; }
+.address-hero-text h1 { font-size: 1.9rem; font-weight: 900; }
 .address-hero-text h1 span {
-  color: #ffdd00;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-
-.address-hero-text p {
-  opacity: 0.95;
-  margin-bottom: 10px;
-}
-
-.address-points {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 12px;
-}
-
-.address-points li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-  font-size: 0.95rem;
-}
-
-.address-points i {
-  color: #2ecc71;
-}
-
-.address-map-btn {
-  margin-top: 6px;
-}
-
-/* كارت جانبي */
+.address-hero-text > p { color: var(--muted); }
+.address-points { list-style: none; margin: 12px 0 18px; padding: 0; display: grid; gap: 8px; }
+.address-points li { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.address-points i { color: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
+.address-map-btn { margin-top: 4px; }
 .address-hero-card {
-  flex: 1;
-  max-width: 320px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 18px 14px;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  flex: 0 0 230px; text-align: center; padding: 24px 18px;
+  border-color: var(--border-accent) !important; box-shadow: var(--glow);
 }
+.address-hero-card i { font-size: 2rem; color: var(--accent); filter: drop-shadow(0 0 10px var(--accent)); }
+.address-hero-card h2 { margin: 10px 0 6px; font-size: 1.1rem; }
+.address-hero-card p { color: var(--muted); font-size: .9rem; margin: 0; }
 
-.address-hero-card i {
-  font-size: 2.4rem;
-  margin-bottom: 8px;
-  color: #ffdd00;
-}
+/* جسم الصفحة */
+.address-page { padding: 10px 18px 30px; }
+.address-section { margin-bottom: 26px; max-width: 760px; }
+.address-section h2 { font-size: 1.3rem; }
+.address-section p { color: var(--muted); }
+.address-section strong { color: var(--text); }
 
-.address-hero-card h2 {
-  margin-bottom: 6px;
-}
-
-/* محتوى صفحة العنوان */
-.address-page {
-  padding-bottom: 40px;
-}
-
-.address-section {
-  background: #fff;
-  border-radius: 12px;
-  padding: 18px 16px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
-  margin-bottom: 18px;
-}
-
-.address-section h2 {
-  color: #256ea8;
-  margin-bottom: 6px;
-}
-
-/* الخريطة */
-.address-map-section {
-  margin-bottom: 18px;
-}
-
-.address-map-section h2 {
-  margin-bottom: 8px;
-  color: #256ea8;
-}
-
+.address-map-section { margin-bottom: 26px; }
+.address-map-section h2 { font-size: 1.3rem; }
 .map-container {
-  position: relative;
-  width: 100%;
-  padding-bottom: 56.25%; /* 16:9 */
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  background: #e3f2fd;
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border-accent); box-shadow: var(--glow);
 }
+.map-container iframe { width: 100%; min-height: 340px; border: 0; display: block; }
 
-.map-container iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* كروت إضافية */
-.address-extra {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 14px;
-  margin-top: 10px;
-  margin-bottom: 26px;
-}
-
-.address-card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 14px 12px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
-}
-
-.address-card h3 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 6px;
-  font-size: 1rem;
-  color: #256ea8;
-}
-
-.address-card h3 i {
-  color: #f39c12;
-}
-
-/* موبايل */
-@media (max-width: 768px) {
-  .address-hero-inner {
-    flex-direction: column-reverse;
-    text-align: center;
-  }
-
-  .address-hero-text {
-    text-align: center;
-  }
-
-  .address-points {
-    align-items: center;
-  }
-
-  .address-hero-card {
-    max-width: 260px;
-  }
-}
-
-.footer{
-    border-radius: 18px;
-}
+.address-extra { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.address-card { padding: 20px; transition: transform .2s, box-shadow .25s, border-color .2s; }
+.address-card:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: var(--glow); }
+.address-card h3 { font-size: 1.02rem; }
+.address-card h3 i { color: var(--accent); }
+.address-card p { color: var(--muted); font-size: .92rem; margin: 0; }
+.privacy-link { color: var(--accent); font-weight: 700; }

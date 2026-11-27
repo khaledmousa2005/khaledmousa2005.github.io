@@ -11,6 +11,10 @@
     content="تعرف على شركة الخالد تك، رؤيتنا ورسالتنا ومراحل التطور، وقصة المؤسس المهندس خالد موسى." />
 
   <!-- استايل العام للموقع -->
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light')d.classList.add('light-mode')}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <!-- استايل خاص بصفحة من نحن -->
   <link rel="stylesheet" href="about.css" />
@@ -25,23 +29,39 @@
 
   <!-- NAVBAR بنفس شكل الموقع -->
   <nav class="ek-navbar" role="navigation" aria-label="شريط التنقل">
-    <div class="ek-container">
-      <a href="index.html" class="ek-brand">
-        <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="42" height="42" />
-        <span class="ek-name">EL KHALED TECH</span>
-        <span class="brand">ابتكر براحتك... والتجربة علي راحتك!!</span>
-      </a>
-      <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-      <ul class="ek-menu" id="ekMenu">
+    <div class="ek-topbar">
+      <div class="ek-container ek-topbar-row">
+        <a href="index.html" class="ek-brand">
+          <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="44" height="44" />
+          <span class="ek-brand-text">
+            <span class="ek-name">EL KHALED TECH</span>
+            <span class="brand">الخالد تك</span>
+          </span>
+        </a>
+        <form class="nav-search" action="products.html" method="get" role="search">
+          <input type="search" name="q" placeholder="دور على لابتوب، ماركة، مواصفة..." aria-label="ابحث في المنتجات" autocomplete="off" />
+          <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="ek-actions">
+          <button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">☀</button>
+          <a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i><span>واتساب</span></a>
+          <a href="cart.html" class="ek-cart"><i class="fa-solid fa-cart-shopping"></i><span>السلة</span><span class="cart-badge" data-cart-count>0</span></a>
+          <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="ek-catbar">
+      <ul class="ek-menu ek-container" id="ekMenu">
         <li><a href="index.html" class="ek-link">الرئيسية</a></li>
-        <li><a href="products.html" class="ek-link">المنتجات</a></li>
+        <li><a href="products.html" class="ek-link">كل المنتجات</a></li>
+        <li><a href="products.html?type=laptop" class="ek-link">لابتوبات</a></li>
+        <li><a href="products.html?type=tablet" class="ek-link">تابلت</a></li>
+        <li><a href="products.html?type=desktop" class="ek-link">كمبيوتر مكتبي</a></li>
+        <li><a href="products.html?type=accessory" class="ek-link">إكسسوارات</a></li>
         <li><a href="services.html" class="ek-link">الخدمات</a></li>
         <li><a href="abut.html" class="ek-link active">من نحن</a></li>
         <li><a href="faq.html" class="ek-link">الأسئلة</a></li>
         <li><a href="contact.html" class="ek-link">تواصل</a></li>
-        <li><a href="cart.html" class="ek-link"><i class="fa-solid fa-cart-shopping"></i> السلة <span class="cart-badge" data-cart-count>0</span></a></li>
-        <li><a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i> واتساب</a></li>
-        <li><button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">🌙</button></li>
       </ul>
     </div>
   </nav>
@@ -148,21 +168,39 @@
 
   
  <!-- لوحة الدخول (نفس اللي كتبتها بس شكل منظم) -->
-  <section id="login" class="about-section login-section">
-    <h2>دخول الشركاء / الموزعين</h2>
+  <section id="register" class="about-section register-section-page">
+    <h2>سجّل معانا وانضم لقايمة العروض</h2>
     <p class="login-desc">
-      هذه الواجهة مخصصة لدخول الشركاء أو الجهات التي تتعامل مع الخالد تك في إطار عمل أو تعاون.
+      سيب بياناتك ويوصلك كل جديد على واتساب: الأجهزة اللي بتنزل والعروض الحقيقية أول ما تتفعل.
+      التسجيل بيتم برسالة واتساب، مفيش حسابات ولا كلمات سر. ولو حابب تشيل اسمك في أي وقت ابعتلنا "إلغاء".
     </p>
-    <div class="login-panel" aria-label="Login">
-      <h3>تسجيل الدخول</h3>
-      <form action="https://formsubmit.co/khaledmousaawwe@gmail.com"
-            method="POST"
-            class="login-form">
-        <input name="username" placeholder="اسم المستخدم" required />
-        <input name="password" placeholder="كلمة المرور" type="password" required />
-        <input name="phone_number" placeholder="رقم الهاتف" required />
-        <button type="submit" class="btn-login">تسجيل الدخول</button>
+    <div class="login-panel">
+      <form id="registerForm" class="ek-form" novalidate>
+        <label>الاسم الكامل
+          <input id="regName" autocomplete="name" placeholder="اكتب اسمك" />
+        </label>
+        <label>رقم الموبايل
+          <input id="regPhone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" />
+        </label>
+        <label>البريد الإلكتروني (اختياري)
+          <input id="regEmail" type="email" autocomplete="email" placeholder="example@email.com" />
+        </label>
+        <fieldset class="interests">
+          <legend>مهتم بـ (اختياري)</legend>
+          <label><input type="checkbox" value="لابتوبات" /> لابتوبات</label>
+          <label><input type="checkbox" value="تابلت" /> تابلت</label>
+          <label><input type="checkbox" value="كمبيوتر مكتبي" /> كمبيوتر مكتبي</label>
+          <label><input type="checkbox" value="إكسسوارات وقطع غيار" /> إكسسوارات وقطع غيار</label>
+          <label><input type="checkbox" value="العروض والخصومات" /> العروض والخصومات</label>
+        </fieldset>
+        <p id="regErr" class="form-err" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> سجّل دلوقتي</button>
       </form>
+      <div id="regThanks" class="thanks-state" hidden>
+        <span class="big">✅</span>
+        <b>تمام، رسالتك جهزت!</b>
+        <p>لو واتساب اتفتح، دوس إرسال عشان يوصلنا التسجيل. هنرد عليك بأقرب وقت.</p>
+      </div>
     </div>
   </section>
   
@@ -222,7 +260,6 @@
   </footer>
 
   <!-- زر تغيير الوضع -->
-  <button id="darkModeToggle" class="dark-toggle" aria-label="تبديل الوضع">🌙</button>
 
   <!-- Scroll To Top -->
   <button id="scrollTopBtn" class="scroll-top" aria-label="الرجوع لأعلى">

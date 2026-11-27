@@ -10,6 +10,10 @@
   <meta name="description" content="العنوان الرسمي لمقر شركة الخالد تك مع خريطة توضيحية لمكان هرم ميدوم - الواسطي - بني سويف." />
 
   <!-- استايل العام للموقع -->
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light')d.classList.add('light-mode')}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <!-- استايل خاص بصفحة العنوان -->
   <link rel="stylesheet" href="addres.css" />
@@ -24,23 +28,39 @@
 
   <!-- ====== NAVBAR بنفس ستايل الموقع ====== -->
   <nav class="ek-navbar" role="navigation" aria-label="شريط التنقل">
-    <div class="ek-container">
-      <a href="index.html" class="ek-brand">
-        <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="42" height="42" />
-        <span class="ek-name">EL KHALED TECH</span>
-        <span class="brand">ابتكر براحتك... والتجربة علي راحتك!!</span>
-      </a>
-      <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-      <ul class="ek-menu" id="ekMenu">
+    <div class="ek-topbar">
+      <div class="ek-container ek-topbar-row">
+        <a href="index.html" class="ek-brand">
+          <img src="ek-logo.png" alt="الخالد تك" class="ek-logo" width="44" height="44" />
+          <span class="ek-brand-text">
+            <span class="ek-name">EL KHALED TECH</span>
+            <span class="brand">الخالد تك</span>
+          </span>
+        </a>
+        <form class="nav-search" action="products.html" method="get" role="search">
+          <input type="search" name="q" placeholder="دور على لابتوب، ماركة، مواصفة..." aria-label="ابحث في المنتجات" autocomplete="off" />
+          <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="ek-actions">
+          <button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">☀</button>
+          <a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i><span>واتساب</span></a>
+          <a href="cart.html" class="ek-cart"><i class="fa-solid fa-cart-shopping"></i><span>السلة</span><span class="cart-badge" data-cart-count>0</span></a>
+          <button class="ek-burger" id="ekBurger" aria-label="فتح القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="ek-catbar">
+      <ul class="ek-menu ek-container" id="ekMenu">
         <li><a href="index.html" class="ek-link">الرئيسية</a></li>
-        <li><a href="products.html" class="ek-link">المنتجات</a></li>
+        <li><a href="products.html" class="ek-link">كل المنتجات</a></li>
+        <li><a href="products.html?type=laptop" class="ek-link">لابتوبات</a></li>
+        <li><a href="products.html?type=tablet" class="ek-link">تابلت</a></li>
+        <li><a href="products.html?type=desktop" class="ek-link">كمبيوتر مكتبي</a></li>
+        <li><a href="products.html?type=accessory" class="ek-link">إكسسوارات</a></li>
         <li><a href="services.html" class="ek-link">الخدمات</a></li>
         <li><a href="abut.html" class="ek-link">من نحن</a></li>
         <li><a href="faq.html" class="ek-link">الأسئلة</a></li>
-        <li><a href="contact.html" class="ek-link active">تواصل</a></li>
-        <li><a href="cart.html" class="ek-link"><i class="fa-solid fa-cart-shopping"></i> السلة <span class="cart-badge" data-cart-count>0</span></a></li>
-        <li><a href="https://wa.me/201156062656" target="_blank" rel="noopener" class="ek-whats"><i class="fa-brands fa-whatsapp"></i> واتساب</a></li>
-        <li><button id="darkModeToggleNav" class="ek-dark-btn" title="تبديل الوضع" aria-label="تبديل الوضع">🌙</button></li>
+        <li><a href="contact.html" class="ek-link">تواصل</a></li>
       </ul>
     </div>
   </nav>
@@ -166,7 +186,6 @@
   </footer>
 
   <!-- زر تغيير الوضع -->
-  <button id="darkModeToggle" class="dark-toggle" aria-label="تبديل الوضع">🌙</button>
 
   <!-- Scroll To Top -->
   <button id="scrollTopBtn" class="scroll-top" aria-label="الرجوع لأعلى">
